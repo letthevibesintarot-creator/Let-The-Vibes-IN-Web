@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Let The Vibes In</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      margin: 0;
+      background: #f9f6f1;
+      color: #3b3a30;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+    header {
+      background: #4a6655;
+      color: #fff;
+      padding: 1.5rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    header h1 {
+      font-size: 3rem;
+      color: #fff;
+      margin: 0;
+    }
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+    }
+    section {
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    h2 {
+      color: #2c3e3b;
+    }
+    button, .service-card {
+      background: #6a8573;
+      border: none;
+      padding: 1rem 2rem;
+      margin: 1rem;
+      color: white;
+      font-size: 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+    button::after, nav a::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease;
+    }
+    button:hover::after, nav a:hover::after {
+      width: 200%;
+      height: 200%;
+    }
+    .service-card {
+      display: inline-block;
+    }
+    /* Incense smoke */
+    .smoke {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      width: 10px;
+      height: 200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .smoke span {
+      position: absolute;
+      bottom: 0;
+      width: 10px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      animation: rise 6s ease-in-out infinite;
+    }
+    .smoke span:nth-child(2) { animation-delay: 2s; left: -10px; }
+    .smoke span:nth-child(3) { animation-delay: 4s; left: 10px; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      25% { opacity: 0.5; }
+      50% { opacity: 0.3; }
+      100% { transform: translateY(-200px) scale(2); opacity: 0; }
+    }
+
+    /* Chakra Orbs at the top */
+    .chakra-orbs span {
+      position: fixed;
+      top: 20px;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: floatTop 12s linear infinite;
+    }
+    .chakra-orbs span:nth-child(1) { background: red; animation-delay: 0s; }
+    .chakra-orbs span:nth-child(2) { background: orange; animation-delay: 2s; }
+    .chakra-orbs span:nth-child(3) { background: yellow; animation-delay: 4s; }
+    .chakra-orbs span:nth-child(4) { background: green; animation-delay: 6s; }
+    .chakra-orbs span:nth-child(5) { background: blue; animation-delay: 8s; }
+    .chakra-orbs span:nth-child(6) { background: indigo; animation-delay: 10s; }
+    .chakra-orbs span:nth-child(7) { background: violet; animation-delay: 12s; }
+
+    @keyframes floatTop {
+      0% { transform: translateX(0) scale(1); opacity: 0.9; }
+      50% { opacity: 0.6; }
+      100% { transform: translateX(1200px) scale(1.2); opacity: 0; }
+    }
+
+    /* Booking Form */
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      text-align: left;
+      background: #ffffffc7;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: bold;
+    }
+    form input, form select, form textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.5rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    form button {
+      margin-top: 1.5rem;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Let The Vibes In</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#booking">Booking</a>
+    </nav>
+  </header>
+
+  <div class="smoke">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+  <div class="chakra-orbs">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <section id="home">
+    <h2>Welcome Beautiful Souls</h2>
+    <p>Come catch a vibe with a message with ya boy! To help tap into clarity, guidance, and healing energies through intuitive tarot readings.</p>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>My name is Jaden Boards, I’m 26 years old and I’m from Indianapolis, IN. I have been on my spiritual journey for a little over a year and a half and have been doing readings within that time as well. That time has been spent becoming more confident and knowledgeable within myself and the craft. For me to really tap into myself and my spirit team so we could really get to work together! Once I started to really inner-stand myself everything started to become crystal clear. I quit my job in July 2025 to fully pursue passion for helping others in a way that I was blessed to do so. I’ve always been someone who has loved connecting with people and have a gift for doing so in a short amount of time, so being able to take that and utilize it with tarot is truly an honor. I am still actively evolving within and without myself, ensuring knowledge continues to flow. We all have greatness within us, it’s just up to us to take those necessary steps and believe that we can and WILL make it happen!</p>
+  </section>
+
+  <section id="services">
+    <h2>Services</h2>
+    <div class="service-card">15 Minute Reading – $20 (Quick Q&A with Yes/No)</div>
+    <div class="service-card">30 Minute Reading – $40 (Quick and more general reading)</div>
+    <div class="service-card">45 Minute Reading – $50 (More in-depth reading)</div>
+    <div class="service-card">60 Minute Reading – $65 (Full in-depth reading)</div>
+  </section>
+
+  <section id="booking">
+    <h2>Book a Session</h2>
+    <p>Reserve your reading today and let’s connect.</p>
+    <form action="https://formspree.io/f/yourformid" method="POST">
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required>
+
+      <label for="session">Session Type</label>
+      <select id="session" name="session" required>
+        <option value="15">15 Minute – $20</option>
+        <option value="30">30 Minute – $40</option>
+        <option value="45">45 Minute – $50</option>
+        <option value="60">60 Minute – $65</option>
+      </select>
+
+      <label for="notes">Additional Notes</label>
+      <textarea id="notes" name="notes" rows="4"></textarea>
+
+      <button type="submit">Submit Booking</button>
+    </form>
+  </section>
+
+  <script>
+    const sections = document.querySelectorAll('section');
+    const options = { threshold: 0.2 };
+    const observer = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+    sections.forEach(section => observer.observe(section));
+  </script>
+</body>
+</html>
